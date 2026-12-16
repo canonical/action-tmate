@@ -227,6 +227,8 @@ export async function run() {
       return
     }
 
+    const tmateSSHPrompt = tmateSSH.replace(/^ssh /, "ssh -o ServerAliveInterval=15 ")
+
     securityLog.sysStartup(github.context.actor || "unknown", {
       description: "tmate debug session opened; a remote-access surface is now live on the runner",
     })
@@ -242,9 +244,9 @@ export async function run() {
       if (tmateWeb) {
         message += `::notice::Web shell: ${tmateWeb}\n`
       }
-      message += `::notice::SSH: ${tmateSSH}\n`
+      message += `::notice::SSH: ${tmateSSHPrompt}\n`
       if (tmateSSHDashI) {
-        message += `::notice::or: ${tmateSSH.replace(/^ssh/, tmateSSHDashI)}\n`
+        message += `::notice::or: ${tmateSSHPrompt.replace(/^ssh/, tmateSSHDashI)}\n`
       }
       core.saveState('message', message)
       core.saveState('tmate', tmate)
@@ -269,9 +271,9 @@ export async function run() {
       if (tmateWeb) {
         core.info(`Web shell: ${tmateWeb}`);
       }
-      core.info(`SSH: ${tmateSSH}`);
+      core.info(`SSH: ${tmateSSHPrompt}`);
       if (tmateSSHDashI) {
-        core.info(`or: ${tmateSSH.replace(/^ssh/, tmateSSHDashI)}`)
+        core.info(`or: ${tmateSSHPrompt.replace(/^ssh/, tmateSSHDashI)}`)
       }
 
       if (continueFileExists()) {

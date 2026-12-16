@@ -97,7 +97,7 @@ describe('Tmate GitHub integration', () => {
     expect(execShellCommand).toHaveBeenNthCalledWith(2, `${prefix}DEBIAN_FRONTEND=noninteractive apt-get install -y openssh-client xz-utils`)
     expect(execShellCommand).toHaveBeenNthCalledWith(3, `${prefix}DEBIAN_FRONTEND=noninteractive apt-get install -y tmate`)
     expect(core.info).toHaveBeenCalledWith(`Web shell: ${customConnectionString}`);
-    expect(core.info).toHaveBeenCalledWith(`SSH: ${customConnectionString}`);
+    expect(core.info).toHaveBeenCalledWith("SSH: ssh -o ServerAliveInterval=15 token@ssh.tmate.io");
     expect(core.info).toHaveBeenCalledWith("Exiting debugging session because the continue file was created");
     expect(core.setFailed).not.toHaveBeenCalled();
   });
@@ -106,7 +106,7 @@ describe('Tmate GitHub integration', () => {
     await run()
     expect(execShellCommand).not.toHaveBeenCalledWith(expect.stringContaining("apt-get"))
     expect(core.info).toHaveBeenCalledWith(`Web shell: ${customConnectionString}`);
-    expect(core.info).toHaveBeenCalledWith(`SSH: ${customConnectionString}`);
+    expect(core.info).toHaveBeenCalledWith("SSH: ssh -o ServerAliveInterval=15 token@ssh.tmate.io");
     expect(core.info).toHaveBeenCalledWith("Exiting debugging session because the continue file was created");
   });
   // Parse every OWASP security envelope emitted to the Actions run log.
